@@ -57,11 +57,15 @@ export function HeroSculptureCanvas({ viewMode = 'orbital' }: { viewMode?: HeroV
     }
 
     const isSoftwareGl = detectSoftwareWebGL();
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: coarse)').matches;
     const renderer = createConfiguredRenderer(container, isSoftwareGl, false);
     const canvas = renderer.domElement;
     canvas.style.display = 'block';
     canvas.style.width = '100%';
     canvas.style.height = '100%';
+    canvas.style.touchAction = 'pan-y';
     container.innerHTML = '';
     container.appendChild(canvas);
 
@@ -122,6 +126,7 @@ export function HeroSculptureCanvas({ viewMode = 'orbital' }: { viewMode?: HeroV
     }
 
     const controls = new OrbitControls(camera, canvas);
+    controls.enabled = !isCoarsePointer;
     controls.enableZoom = false;
     controls.enablePan = false;
     controls.enableDamping = !isSoftwareGl;
@@ -134,8 +139,12 @@ export function HeroSculptureCanvas({ viewMode = 'orbital' }: { viewMode?: HeroV
     const rootOffset = new THREE.Group();
     const updateSculptureOffset = () => {
       const w = container.clientWidth || window.innerWidth;
-      rootOffset.position.set(w >= 1024 ? 1.55 : 0, w >= 1024 ? 0.12 : -0.12, 0);
-      const scale = w < 640 ? 0.72 : w < 1024 ? 0.85 : 1.0;
+      rootOffset.position.set(
+        w >= 1024 ? 1.55 : 0,
+        w >= 1024 ? 0.12 : w < 640 ? 0.35 : 0.05,
+        0,
+      );
+      const scale = w < 640 ? 0.65 : w < 1024 ? 0.82 : 1.0;
       rootOffset.scale.setScalar(scale);
     };
     updateSculptureOffset();
@@ -393,6 +402,9 @@ export function HeroSculptureCanvas({ viewMode = 'orbital' }: { viewMode?: HeroV
       shadowPlane.position.x = rootOffset.position.x;
     };
     window.addEventListener('resize', onResize);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(container);
 
     const clock = new THREE.Clock();
     let frameId = 0;
@@ -495,6 +507,7 @@ export function HeroSculptureCanvas({ viewMode = 'orbital' }: { viewMode?: HeroV
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       controls.dispose();

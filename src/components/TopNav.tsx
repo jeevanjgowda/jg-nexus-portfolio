@@ -31,7 +31,7 @@ export function TopNav() {
           : 'bg-[#080A0E]/60 border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 lg:gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#hero"
@@ -43,7 +43,7 @@ export function TopNav() {
         {/* Zone 2: 5 concise single-line nav links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#B8C1CC]"
+          className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-[#B8C1CC]"
         >
           {NAV_LINKS.map((link) => (
             <a

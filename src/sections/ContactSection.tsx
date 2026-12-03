@@ -125,33 +125,33 @@ export function ContactSection() {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Github className="mt-0.5 h-4 w-4 shrink-0 text-[#69DFFF]" />
-                <div>
+                <Github className="mt-1 h-4 w-4 shrink-0 text-[#69DFFF]" />
+                <div className="min-w-0">
                   <div className="font-mono-tabular text-xs text-[#858F9C]">GitHub</div>
                   <a
                     href={SITE_CONFIG.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-0.5 inline-flex items-center gap-1 text-sm font-medium text-[#F4F6F8] hover:text-[#69DFFF]"
+                    className="mt-0.5 inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 break-all sm:break-normal text-sm font-medium text-[#F4F6F8] hover:text-[#69DFFF]"
                   >
                     <span>github.com/jeevanjgowda</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Linkedin className="mt-0.5 h-4 w-4 shrink-0 text-[#69DFFF]" />
-                <div>
+                <Linkedin className="mt-1 h-4 w-4 shrink-0 text-[#69DFFF]" />
+                <div className="min-w-0">
                   <div className="font-mono-tabular text-xs text-[#858F9C]">LinkedIn</div>
                   <a
                     href={SITE_CONFIG.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-0.5 inline-flex items-center gap-1 text-sm font-medium text-[#F4F6F8] hover:text-[#69DFFF]"
+                    className="mt-0.5 inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 break-all sm:break-normal text-sm font-medium text-[#F4F6F8] hover:text-[#69DFFF]"
                   >
                     <span>linkedin.com/in/jeevan-j-gowda-267360383</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                   </a>
                 </div>
               </div>

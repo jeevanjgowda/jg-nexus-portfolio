@@ -17,11 +17,15 @@ export function ThermoForgeCanvas() {
   const [cutaway, setCutaway] = useState<boolean>(true);
   const [ambientMode, setAmbientMode] = useState<'extreme' | 'moderate'>('extreme');
   const [webglOk, setWebglOk] = useState<boolean>(true);
+  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
+  const [touchOrbitEnabled, setTouchOrbitEnabled] = useState<boolean>(false);
 
   const cutawayRef = useRef<boolean>(cutaway);
   const ambientRef = useRef<'extreme' | 'moderate'>(ambientMode);
+  const touchOrbitRef = useRef<boolean>(touchOrbitEnabled);
   cutawayRef.current = cutaway;
   ambientRef.current = ambientMode;
+  touchOrbitRef.current = touchOrbitEnabled;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -33,11 +37,17 @@ export function ThermoForgeCanvas() {
     }
 
     const isSoftwareGl = detectSoftwareWebGL();
+    const coarse =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: coarse)').matches;
+    setIsTouchDevice(Boolean(coarse));
+
     const renderer = createConfiguredRenderer(container, isSoftwareGl, false);
     const canvas = renderer.domElement;
     canvas.style.display = 'block';
     canvas.style.width = '100%';
     canvas.style.height = '100%';
+    canvas.style.touchAction = coarse ? 'pan-y' : 'none';
     container.innerHTML = '';
     container.appendChild(canvas);
 
@@ -68,6 +78,7 @@ export function ThermoForgeCanvas() {
     scene.add(coreGlowLight);
 
     const controls = new OrbitControls(camera, canvas);
+    controls.enabled = !coarse;
     controls.enableZoom = false;
     controls.enablePan = false;
     controls.enableDamping = !isSoftwareGl;
@@ -254,6 +265,9 @@ export function ThermoForgeCanvas() {
       renderer.setSize(nw, nh);
     };
     window.addEventListener('resize', onResize);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(container);
 
     const clock = new THREE.Clock();
     let frameId = 0;
@@ -294,6 +308,12 @@ export function ThermoForgeCanvas() {
       }
       windParticles.instanceMatrix.needsUpdate = true;
 
+      if (coarse) {
+        const allowTouchOrbit = touchOrbitRef.current;
+        controls.enabled = allowTouchOrbit;
+        canvas.style.touchAction = allowTouchOrbit ? 'none' : 'pan-y';
+      }
+
       controls.update();
       renderer.render(scene, camera);
 
@@ -312,6 +332,7 @@ export function ThermoForgeCanvas() {
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
       controls.dispose();
       envTex.dispose();
       disposeSceneResources(scene);
@@ -330,7 +351,7 @@ export function ThermoForgeCanvas() {
       </div>
 
       {/* 3D Viewport */}
-      <div className="relative h-[300px] w-full sm:h-[360px]">
+      <div className="relative h-[280px] w-full sm:h-[360px]">
         {webglOk ? (
           <div
             ref={mountRef}
@@ -345,12 +366,12 @@ export function ThermoForgeCanvas() {
       </div>
 
       {/* Compact Control Dock */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#B8C1CC]/12 bg-[#101318] px-4 py-3">
-        <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#B8C1CC]/12 bg-[#101318] px-4 py-3">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setCutaway(true)}
-            className={`min-h-[36px] rounded px-3 py-1.5 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
+            className={`min-h-[40px] sm:min-h-[36px] rounded px-3 py-1.5 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
               cutaway
                 ? 'bg-[#387BFF] text-[#F4F6F8]'
                 : 'bg-[#1C222B] text-[#B8C1CC] hover:text-[#F4F6F8]'
@@ -361,7 +382,7 @@ export function ThermoForgeCanvas() {
           <button
             type="button"
             onClick={() => setCutaway(false)}
-            className={`min-h-[36px] rounded px-3 py-1.5 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
+            className={`min-h-[40px] sm:min-h-[36px] rounded px-3 py-1.5 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
               !cutaway
                 ? 'bg-[#387BFF] text-[#F4F6F8]'
                 : 'bg-[#1C222B] text-[#B8C1CC] hover:text-[#F4F6F8]'
@@ -371,11 +392,25 @@ export function ThermoForgeCanvas() {
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {isTouchDevice && (
+            <button
+              type="button"
+              onClick={() => setTouchOrbitEnabled((v) => !v)}
+              aria-pressed={touchOrbitEnabled}
+              className={`min-h-[40px] rounded border px-3 py-1.5 font-mono-tabular text-xs whitespace-nowrap transition-colors ${
+                touchOrbitEnabled
+                  ? 'border-[#69DFFF] bg-[#387BFF]/20 text-[#69DFFF]'
+                  : 'border-[#B8C1CC]/25 bg-[#1C222B] text-[#B8C1CC]'
+              }`}
+            >
+              {touchOrbitEnabled ? 'Touch Orbit: On' : 'Touch Orbit: Off'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setAmbientMode((m) => (m === 'extreme' ? 'moderate' : 'extreme'))}
-            className="min-h-[36px] rounded border border-[#D9A65B]/40 bg-[#1C222B] px-3 py-1.5 font-mono-tabular text-xs text-[#D9A65B] whitespace-nowrap transition-colors hover:bg-[#D9A65B]/15"
+            className="min-h-[40px] sm:min-h-[36px] rounded border border-[#D9A65B]/40 bg-[#1C222B] px-3 py-1.5 font-mono-tabular text-xs text-[#D9A65B] whitespace-nowrap transition-colors hover:bg-[#D9A65B]/15"
           >
             Toggle Ambient Load
           </button>

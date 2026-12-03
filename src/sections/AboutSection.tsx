@@ -112,7 +112,7 @@ export function AboutSection() {
               <div
                 role="tablist"
                 aria-label="Engineering reasoning layers"
-                className="flex items-center gap-1 rounded-md bg-[#F4F6F8] p-1"
+                className="flex w-full flex-wrap items-center gap-1 rounded-md bg-[#F4F6F8] p-1 sm:w-auto"
               >
                 {(Object.keys(LAYER_DETAILS) as DiagramLayer[]).map((key) => (
                   <button
@@ -121,7 +121,7 @@ export function AboutSection() {
                     role="tab"
                     aria-selected={activeLayer === key}
                     onClick={() => setActiveLayer(key)}
-                    className={`min-h-[36px] rounded px-3 py-1.5 font-mono-tabular text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    className={`min-h-[44px] sm:min-h-[36px] flex-1 sm:flex-initial rounded px-3 py-1.5 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
                       activeLayer === key
                         ? 'bg-[#080A0E] text-[#F4F6F8]'
                         : 'text-[#1C222B] hover:text-[#387BFF]'

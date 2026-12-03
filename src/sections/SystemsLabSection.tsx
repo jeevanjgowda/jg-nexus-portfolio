@@ -48,7 +48,7 @@ export function SystemsLabSection() {
               role="tab"
               aria-selected={activeLab === 'geometry'}
               onClick={() => setActiveLab('geometry')}
-              className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`min-h-[44px] sm:min-h-[38px] rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 activeLab === 'geometry'
                   ? 'bg-[#387BFF] text-[#F4F6F8]'
                   : 'text-[#B8C1CC] hover:text-[#F4F6F8]'
@@ -61,7 +61,7 @@ export function SystemsLabSection() {
               role="tab"
               aria-selected={activeLab === 'neural'}
               onClick={() => setActiveLab('neural')}
-              className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`min-h-[44px] sm:min-h-[38px] rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 activeLab === 'neural'
                   ? 'bg-[#387BFF] text-[#F4F6F8]'
                   : 'text-[#B8C1CC] hover:text-[#F4F6F8]'
@@ -74,7 +74,7 @@ export function SystemsLabSection() {
               role="tab"
               aria-selected={activeLab === 'thermal'}
               onClick={() => setActiveLab('thermal')}
-              className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`min-h-[44px] sm:min-h-[38px] rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                 activeLab === 'thermal'
                   ? 'bg-[#387BFF] text-[#F4F6F8]'
                   : 'text-[#B8C1CC] hover:text-[#F4F6F8]'
@@ -146,7 +146,7 @@ export function SystemsLabSection() {
                     <button
                       type="button"
                       onClick={() => setWireframeMode((w) => !w)}
-                      className="min-h-[38px] rounded border border-[#B8C1CC]/20 bg-[#101318] px-3 py-1.5 font-mono-tabular text-xs text-[#F4F6F8] hover:border-[#387BFF]"
+                      className="min-h-[44px] sm:min-h-[38px] rounded border border-[#B8C1CC]/20 bg-[#101318] px-3 py-1.5 font-mono-tabular text-xs text-[#F4F6F8] hover:border-[#387BFF]"
                     >
                       {wireframeMode ? 'Wireframe Focus' : 'Shaded PBR'}
                     </button>
@@ -221,7 +221,7 @@ export function SystemsLabSection() {
                     <button
                       type="button"
                       onClick={() => setInsulationWall((w) => !w)}
-                      className={`min-h-[38px] rounded border px-3 py-1.5 font-mono-tabular text-xs transition-colors ${
+                      className={`min-h-[44px] sm:min-h-[38px] rounded border px-3 py-1.5 font-mono-tabular text-xs transition-colors ${
                         insulationWall
                           ? 'border-[#D9A65B]/50 bg-[#D9A65B]/15 text-[#D9A65B]'
                           : 'border-[#B8C1CC]/20 bg-[#101318] text-[#B8C1CC]'
@@ -250,7 +250,7 @@ export function SystemsLabSection() {
 
           {/* Main Interactive Viewport */}
           <div className="overflow-hidden rounded-lg border border-[#B8C1CC]/14 bg-[#080A0E] lg:col-span-8">
-            <div className="h-[360px] w-full sm:h-[430px]">
+            <div className="h-[290px] w-full sm:h-[380px] lg:h-[440px]">
               {activeLab === 'geometry' && (
                 <SystemsLabGeometryCanvas
                   detailLevel={detailLevel}
@@ -326,6 +326,8 @@ function NeuralNetworkCanvas({
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerleave', onPointerLeave);
     window.addEventListener('resize', resize);
+    const resizeObs = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    if (canvas.parentElement) resizeObs?.observe(canvas.parentElement);
 
     let rafId = 0;
     let lastTime = performance.now();
@@ -425,6 +427,7 @@ function NeuralNetworkCanvas({
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('resize', resize);
+      resizeObs?.disconnect();
     };
   }, [prefersReducedMotion]);
 
@@ -526,6 +529,8 @@ function ThermalDiffusionCanvas({
     };
     resize();
     window.addEventListener('resize', resize);
+    const resizeObs = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    if (canvas.parentElement) resizeObs?.observe(canvas.parentElement);
 
     let rafId = 0;
 
@@ -609,6 +614,7 @@ function ThermalDiffusionCanvas({
       canvas.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('resize', resize);
+      resizeObs?.disconnect();
     };
   }, [prefersReducedMotion, resetKey]);
 
@@ -616,6 +622,7 @@ function ThermalDiffusionCanvas({
     <canvas
       ref={canvasRef}
       aria-label="Interactive thermal diffusion simulation canvas"
+      style={{ touchAction: 'pan-y' }}
       className="h-full w-full cursor-crosshair bg-[#080A0E]"
     />
   );

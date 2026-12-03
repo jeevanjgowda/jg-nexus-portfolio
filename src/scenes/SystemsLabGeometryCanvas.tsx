@@ -25,6 +25,10 @@ export function SystemsLabGeometryCanvas({
   const mountRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [webglOk, setWebglOk] = useState<boolean>(true);
+  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
+  const [touchOrbitEnabled, setTouchOrbitEnabled] = useState<boolean>(false);
+  const controlsRef = useRef<OrbitControls | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const expansionRef = useRef(expansion);
   expansionRef.current = expansion;
@@ -41,11 +45,17 @@ export function SystemsLabGeometryCanvas({
     }
 
     const isSoftwareGl = detectSoftwareWebGL();
+    const coarse =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(pointer: coarse)').matches;
+    setIsTouchDevice(Boolean(coarse));
     const renderer = createConfiguredRenderer(container, isSoftwareGl, false);
     const canvas = renderer.domElement;
+    canvasRef.current = canvas;
     canvas.style.display = 'block';
     canvas.style.width = '100%';
     canvas.style.height = '100%';
+    canvas.style.touchAction = coarse ? 'pan-y' : 'none';
     container.innerHTML = '';
     container.appendChild(canvas);
 
@@ -72,6 +82,8 @@ export function SystemsLabGeometryCanvas({
     scene.add(rim);
 
     const controls = new OrbitControls(camera, canvas);
+    controlsRef.current = controls;
+    controls.enabled = !coarse;
     controls.enableZoom = false;
     controls.enablePan = false;
     controls.enableDamping = !isSoftwareGl;
@@ -158,6 +170,9 @@ export function SystemsLabGeometryCanvas({
       renderer.setSize(nw, nh);
     };
     window.addEventListener('resize', onResize);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(container);
 
     const clock = new THREE.Clock();
     let frameId = 0;
@@ -195,12 +210,25 @@ export function SystemsLabGeometryCanvas({
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
+      controlsRef.current = null;
+      canvasRef.current = null;
       controls.dispose();
       envTex.dispose();
       disposeSceneResources(scene);
       renderer.dispose();
     };
   }, [detailLevel, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!isTouchDevice) return;
+    if (controlsRef.current) {
+      controlsRef.current.enabled = touchOrbitEnabled;
+    }
+    if (canvasRef.current) {
+      canvasRef.current.style.touchAction = touchOrbitEnabled ? 'none' : 'pan-y';
+    }
+  }, [isTouchDevice, touchOrbitEnabled]);
 
   if (!webglOk) {
     return (
@@ -211,10 +239,25 @@ export function SystemsLabGeometryCanvas({
   }
 
   return (
-    <div
-      ref={mountRef}
-      aria-label="Interactive computational geometry 3D viewport"
-      className="h-full w-full cursor-grab active:cursor-grabbing"
-    />
+    <div className="relative h-full w-full">
+      <div
+        ref={mountRef}
+        aria-label="Interactive computational geometry 3D viewport"
+        className="h-full w-full cursor-grab active:cursor-grabbing"
+      />
+      {isTouchDevice && (
+        <button
+          type="button"
+          onClick={() => setTouchOrbitEnabled((v) => !v)}
+          className={`absolute right-3 bottom-3 min-h-[44px] rounded border px-3 py-2 font-mono-tabular text-xs font-medium transition-colors ${
+            touchOrbitEnabled
+              ? 'border-[#387BFF] bg-[#387BFF] text-[#F4F6F8]'
+              : 'border-[#B8C1CC]/25 bg-[#101318]/90 text-[#F4F6F8]'
+          }`}
+        >
+          {touchOrbitEnabled ? 'Touch Orbit: On' : 'Touch Orbit: Off'}
+        </button>
+      )}
+    </div>
   );
 }

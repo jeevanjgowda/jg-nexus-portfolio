@@ -521,7 +521,7 @@ function VehicleDbmsVisualizer() {
         })}
       </div>
 
-      <div className="rounded border border-[#B8C1CC]/10 bg-[#080A0E] p-3 font-mono-tabular text-[11px] leading-relaxed text-[#69DFFF]">
+      <div className="break-words overflow-x-auto rounded border border-[#B8C1CC]/10 bg-[#080A0E] p-3 font-mono-tabular text-[11px] leading-relaxed text-[#69DFFF]">
         {activeQ.sql}
       </div>
     </div>

@@ -92,7 +92,7 @@ export function ResumeSection() {
                   href={SITE_CONFIG.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:underline"
+                  className="break-all sm:break-normal hover:underline"
                 >
                   github.com/jeevanjgowda
                 </a>
@@ -103,7 +103,7 @@ export function ResumeSection() {
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:underline"
+                  className="break-all sm:break-normal hover:underline"
                 >
                   linkedin.com/in/jeevan-j-gowda-267360383
                 </a>
@@ -257,15 +257,18 @@ export function ResumeSection() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#080A0E]/85 p-4 sm:p-6"
         >
           <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[#B8C1CC]/20 bg-white text-[#080A0E]">
-            <div className="flex items-center justify-between border-b border-[#101318]/12 bg-[#F4F6F8] px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#101318]/12 bg-[#F4F6F8] px-4 py-3 sm:px-5 sm:py-3.5">
               <span className="font-mono-tabular text-xs font-semibold text-[#080A0E]">
-                A4 Resume Preview · {SITE_CONFIG.fullName}
+                <span className="sm:hidden">Resume Preview</span>
+                <span className="hidden sm:inline">
+                  A4 Resume Preview · {SITE_CONFIG.fullName}
+                </span>
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[#101318]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#080A0E] hover:border-[#387BFF]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#101318]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#080A0E] hover:border-[#387BFF]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print</span>
@@ -273,7 +276,7 @@ export function ResumeSection() {
                 <button
                   type="button"
                   onClick={downloadResumePdf}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[#387BFF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2968E6]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[#387BFF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2968E6]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>PDF</span>
@@ -282,7 +285,7 @@ export function ResumeSection() {
                   type="button"
                   onClick={() => setModalOpen(false)}
                   aria-label="Close resume preview"
-                  className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded border border-[#101318]/15 text-[#080A0E] hover:bg-[#101318]/5"
+                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded border border-[#101318]/15 text-[#080A0E] hover:bg-[#101318]/5"
                 >
                   <X className="h-4 w-4" />
                 </button>

@@ -201,7 +201,13 @@ export function CapabilitiesSection() {
                       </span>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4">
+                    <div
+                      className={`mt-4 grid gap-2.5 ${
+                        cat.id === 'core-domains'
+                          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                          : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
+                      }`}
+                    >
                       {items.map((tech) => {
                         const selected = activeTech.id === tech.id;
                         return (
@@ -210,7 +216,7 @@ export function CapabilitiesSection() {
                             type="button"
                             onClick={() => setSelectedId(tech.id)}
                             aria-pressed={selected}
-                            className={`flex min-h-[44px] items-center justify-between rounded-md border px-3.5 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#387BFF] ${
+                            className={`flex min-h-[44px] items-center justify-between rounded-md border px-3.5 py-2.5 text-left text-xs sm:text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#387BFF] ${
                               selected
                                 ? 'border-[#387BFF] bg-[#080A0E] text-[#F4F6F8]'
                                 : 'border-[#101318]/12 bg-[#F4F6F8]/60 text-[#080A0E] hover:border-[#387BFF]/60 hover:bg-white'

@@ -30,7 +30,11 @@ export function HeroSection() {
         </Suspense>
       </div>
 
-      {/* Measured contrast scrim so left editorial typography remains crisp */}
+      {/* Measured contrast scrim so left editorial typography remains crisp on all screens */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#080A0E]/55 sm:bg-transparent"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080A0E]/92 via-[#080A0E]/68 to-transparent lg:via-[#080A0E]/50"
@@ -41,7 +45,7 @@ export function HeroSection() {
       />
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-16 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="max-w-2xl">
           {/* Identity Lockup */}
           <p className="font-mono-tabular text-xs font-medium tracking-[0.16em] text-[#69DFFF]">
@@ -52,24 +56,24 @@ export function HeroSection() {
           </p>
 
           {/* Architectural Headline */}
-          <h1 className="mt-6 font-display text-[clamp(2.25rem,4.5vw,3.9rem)] font-bold leading-[1.08] tracking-tight text-[#F4F6F8]">
+          <h1 className="mt-5 sm:mt-6 font-display text-[clamp(1.9rem,4.5vw,3.9rem)] font-bold leading-[1.08] tracking-tight text-[#F4F6F8]">
             Building Intelligent Systems.
             <br />
             Engineering Digital Solutions.
           </h1>
 
           {/* Concise Introduction */}
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B8C1CC] sm:text-lg">
+          <p className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#B8C1CC] lg:text-lg">
             I&apos;m a technology enthusiast pursuing B.Tech at REVA University, exploring artificial
             intelligence, machine learning, software development, and practical engineering
             solutions.
           </p>
 
           {/* Primary Actions */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
               href="#projects"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#387BFF] px-6 py-3 text-sm font-semibold text-[#F4F6F8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2968E6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#69DFFF]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#387BFF] px-5 sm:px-6 py-3 text-sm font-semibold text-[#F4F6F8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2968E6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#69DFFF]"
             >
               <span>Explore Projects</span>
               <ArrowDownRight className="h-4 w-4" />
@@ -77,7 +81,7 @@ export function HeroSection() {
 
             <a
               href="#resume"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#B8C1CC]/25 bg-[#101318]/90 px-6 py-3 text-sm font-semibold text-[#F4F6F8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#69DFFF]/60 hover:bg-[#1C222B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#387BFF]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#B8C1CC]/25 bg-[#101318]/90 px-5 sm:px-6 py-3 text-sm font-semibold text-[#F4F6F8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#69DFFF]/60 hover:bg-[#1C222B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#387BFF]"
             >
               <FileText className="h-4 w-4 text-[#B8C1CC]" />
               <span>View Resume</span>
@@ -85,12 +89,12 @@ export function HeroSection() {
           </div>
 
           {/* External Engineering Profiles */}
-          <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-[#B8C1CC]">
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-5 sm:gap-6 text-sm text-[#B8C1CC]">
             <a
               href={SITE_CONFIG.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 transition-colors hover:text-[#F4F6F8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#387BFF]"
+              className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F4F6F8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#387BFF]"
             >
               <Github className="h-4 w-4 text-[#858F9C]" />
               <span>GitHub</span>
@@ -102,7 +106,7 @@ export function HeroSection() {
               href={SITE_CONFIG.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 transition-colors hover:text-[#F4F6F8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#387BFF]"
+              className="inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-[#F4F6F8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#387BFF]"
             >
               <Linkedin className="h-4 w-4 text-[#858F9C]" />
               <span>LinkedIn</span>
@@ -111,9 +115,12 @@ export function HeroSection() {
         </div>
 
         {/* Bottom-Right Compact 3D Sculpture Inspection Toolbar */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 lg:mt-14">
-          <span className="font-mono-tabular text-[11px] text-[#858F9C]">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 lg:mt-14">
+          <span className="hidden lg:inline font-mono-tabular text-[11px] text-[#858F9C]">
             Drag 3D assembly to inspect · Scroll to transform
+          </span>
+          <span className="lg:hidden font-mono-tabular text-[11px] text-[#858F9C]">
+            Interactive 3D assembly · Scroll to explore
           </span>
 
           <div
@@ -128,7 +135,7 @@ export function HeroSection() {
                 role="tab"
                 aria-selected={viewMode === m.id}
                 onClick={() => setViewMode(m.id)}
-                className={`min-h-[34px] rounded px-3 py-1 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-[44px] sm:min-h-[36px] rounded px-3 py-1 font-mono-tabular text-xs font-medium whitespace-nowrap transition-colors ${
                   viewMode === m.id
                     ? 'bg-[#387BFF] text-[#F4F6F8]'
                     : 'text-[#B8C1CC] hover:text-[#F4F6F8]'
