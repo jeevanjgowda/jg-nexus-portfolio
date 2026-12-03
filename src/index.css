@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #080A0E;
+  --color-carbon: #101318;
+  --color-graphite: #1C222B;
+  --color-titanium: #B8C1CC;
+  --color-platinum: #F4F6F8;
+  --color-coolgrey: #858F9C;
+  --color-electric: #387BFF;
+  --color-ice: #69DFFF;
+  --color-amber: #D9A65B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080A0E;
+    color: #F4F6F8;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision engineering grid texture */
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(184, 193, 204, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 193, 204, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 19, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 19, 24, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean A4 single-page print layout for Resume */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #resume-a4-sheet,
+  #resume-a4-sheet * {
+    visibility: visible !important;
+  }
+
+  #resume-a4-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #080A0E !important;
+  }
+}
